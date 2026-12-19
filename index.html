@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abandoned Sen-Burguer (FNAS) – Fangame de Sendokai</title>
+<meta name="description" content="Abandoned Sen-Burguer (FNAS) é um fangame estilo FNAF que se passa no universo de Sendokai. Jogue grátis no Roblox.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abandoned Sen-Burguer (FNAS)">
+<meta property="og:description" content="Um fangame estilo FNAF que se passa no universo de Sendokai. Jogue no Roblox.">
+<meta property="og:image" content="https://tr.rbxcdn.com/180DAY-7c7d6d44a3a2700bb3336246ec4f9cc8/500/280/Image/Jpeg/noFilter">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #17110f;
+    --panel: #221916;
+    --text: #ebe3d3;
+    --muted: #a99e8b;
+    --red: #c8301f;
+    --mustard: #e3a92b;
+    --pickle: #6d7a52;
+    --line: #3a2d28;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Work Sans", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  a { color: var(--mustard); }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--mustard);
+    outline-offset: 3px;
+  }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Faixa de piso quadriculado */
+  .floor {
+    height: 22px;
+    background:
+      conic-gradient(var(--text) 25%, var(--bg) 0 50%, var(--text) 0 75%, var(--bg) 0)
+      0 0 / 44px 44px;
+    opacity: .85;
+  }
+
+  /* Hero */
+  .hero { padding: clamp(3rem, 8vw, 6rem) 0; }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .sign { margin: 0; font-family: "Bowlby One", Impact, sans-serif; font-weight: 400; line-height: 1; }
+  .sign .off {
+    display: block;
+    font-size: clamp(1.4rem, 3.6vw, 2rem);
+    color: transparent;
+    -webkit-text-stroke: 1px #5b4a42;
+    letter-spacing: .08em;
+    margin-bottom: .4rem;
+  }
+  .sign .on {
+    display: block;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    color: var(--mustard);
+    text-shadow: 0 0 .3em rgba(227,169,43,.55), 0 0 1.1em rgba(200,48,31,.45);
+    animation: flicker 3.2s 1 both;
+  }
+  @keyframes flicker {
+    0%, 8%, 12%, 30%, 34%, 100% { opacity: 1; }
+    10%, 32% { opacity: .15; }
+    11%, 33% { opacity: .7; }
+    60% { opacity: 1; }
+  }
+  .tagline { max-width: 34ch; margin: 1.5rem 0 2rem; color: var(--muted); font-size: 1.2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn {
+    display: inline-block;
+    padding: .8rem 1.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: background-color .15s, color .15s, border-color .15s;
+  }
+  .btn-play { background: var(--red); color: #fff; }
+  .btn-play:hover { background: #e03a27; }
+  .btn-ghost { border-color: var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--mustard); color: var(--mustard); }
+
+  .shot {
+    margin: 0;
+    border: 6px solid var(--panel);
+    outline: 2px solid var(--line);
+    background: #000;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Seções */
+  section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: "Bowlby One", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    margin: 0 0 1.25rem;
+    line-height: 1.15;
+  }
+  .about p { max-width: 62ch; margin: 0 0 1rem; }
+  .credit { color: var(--muted); font-size: .95rem; }
+
+  .video {
+    aspect-ratio: 16 / 9;
+    background: var(--panel);
+    border: 2px solid var(--line);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    text-align: center;
+    padding: 1rem;
+  }
+  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .community-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .community-grid h3 { margin: 0 0 .5rem; font-size: 1.2rem; color: var(--mustard); }
+  .community-grid p { margin: 0 0 1.1rem; max-width: 40ch; }
+  [hidden] { display: none !important; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .92rem; }
+  footer p { max-width: 70ch; margin: 0 0 .6rem; }
+
+  @media (max-width: 820px) {
+    .hero .wrap, .community-grid { grid-template-columns: 1fr; }
+    .hero .wrap { gap: 2.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .sign .on { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="sign">
+        <span class="off">Abandoned</span>
+        <span class="on">Sen-Burguer</span>
+      </h1>
+      <p class="tagline">Um fangame estilo FNAF que se passa no universo de Sendokai.</p>
+      <div class="actions">
+        <a class="btn btn-play" href="https://www.roblox.com/pt/games/137063154755276/FNAS" target="_blank" rel="noopener">Jogar no Roblox</a>
+        <a class="btn btn-ghost" data-link="discord" href="#" target="_blank" rel="noopener" hidden>Entrar no Discord</a>
+        <a class="btn btn-ghost" data-link="youtube" href="#" target="_blank" rel="noopener" hidden>Ver no YouTube</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <!-- Troque pelo seu print: salve a imagem na pasta do site e use src="print1.jpg" -->
+      <img src="https://tr.rbxcdn.com/180DAY-7c7d6d44a3a2700bb3336246ec4f9cc8/500/280/Image/Jpeg/noFilter" alt="Imagem de Abandoned Sen-Burguer (FNAS)" width="500" height="280">
+    </figure>
+  </div>
+</header>
+<div class="floor" aria-hidden="true"></div>
+
+<main>
+  <section class="about" id="sobre">
+    <div class="wrap">
+      <h2>Sobre o jogo</h2>
+      <!-- Edite os textos abaixo com a história e as regras do seu jogo -->
+      <p>Abandoned Sen-Burguer, ou FNAS, é um fangame de terror inspirado em Five Nights at Freddy’s, ambientado no universo de Sendokai.</p>
+      <p>Entre na lanchonete abandonada e descubra o que ainda se move lá dentro.</p>
+      <p class="credit">Criado por <a href="https://www.roblox.com/pt/users/4797610087/profile/" target="_blank" rel="noopener">DouTouryn</a> no Roblox.</p>
+    </div>
+  </section>
+
+  <section id="trailer">
+    <div class="wrap">
+      <h2>Trailer</h2>
+      <div class="video" id="video">Trailer em breve.</div>
+    </div>
+  </section>
+
+  <section id="comunidade">
+    <div class="wrap">
+      <h2>Comunidade</h2>
+      <div class="community-grid">
+        <div data-link-block="discord" hidden>
+          <h3>Discord</h3>
+          <p>Reporte bugs, mande sugestões, poste fanarts e fique por dentro das atualizações.</p>
+          <a class="btn btn-ghost" data-link="discord" href="#" target="_blank" rel="noopener">Entrar no servidor</a>
+        </div>
+        <div data-link-block="youtube" hidden>
+          <h3>YouTube</h3>
+          <p>Trailers, teasers e novidades do desenvolvimento.</p>
+          <a class="btn btn-ghost" data-link="youtube" href="#" target="_blank" rel="noopener">Inscrever-se no canal</a>
+        </div>
+      </div>
+      <p id="no-links" class="credit" hidden>Em breve, links da comunidade.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Abandoned Sen-Burguer é um fangame feito por fãs. Não é oficial e não tem afiliação com os criadores de Sendokai nem com a Roblox. Sendokai e seus personagens pertencem aos seus respectivos donos.</p>
+    <p>© <span id="year"></span> DouTouryn</p>
+  </div>
+</footer>
+
+<script>
+  /* ====== CONFIGURE AQUI ====== */
+  const CONFIG = {
+    discord: "",   // ex.: "https://discord.gg/seuconvite"
+    youtube: "",   // ex.: "https://www.youtube.com/@seucanal"
+    trailerId: ""  // só o código do vídeo, ex.: "dQw4w9WgXcQ"
+  };
+  /* ============================ */
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  ["discord", "youtube"].forEach(function (name) {
+    const url = CONFIG[name];
+    if (!url) return;
+    document.querySelectorAll('[data-link="' + name + '"]').forEach(function (a) {
+      a.href = url;
+      a.hidden = false;
+    });
+    document.querySelectorAll('[data-link-block="' + name + '"]').forEach(function (b) {
+      b.hidden = false;
+    });
+  });
+
+  if (!CONFIG.discord && !CONFIG.youtube) {
+    document.getElementById("no-links").hidden = false;
+  }
+
+  if (CONFIG.trailerId) {
+    const box = document.getElementById("video");
+    box.textContent = "";
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(CONFIG.trailerId);
+    f.title = "Trailer de Abandoned Sen-Burguer";
+    f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    f.loading = "lazy";
+    box.appendChild(f);
+  }
+</script>
+</body>
+</html>
