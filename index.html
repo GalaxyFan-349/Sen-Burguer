@@ -39,7 +39,41 @@
     outline: 3px solid var(--mustard);
     outline-offset: 3px;
   }
+  [hidden] { display: none !important; }
   .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Layout com menu lateral */
+  .layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+  .side {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.75rem 1.25rem;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+  }
+  .brand {
+    font-family: "Bowlby One", Impact, sans-serif;
+    font-size: 1.3rem;
+    line-height: 1.1;
+    color: var(--mustard);
+    text-decoration: none;
+  }
+  .menu { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .25rem; }
+  .menu a {
+    display: block;
+    padding: .65rem .9rem;
+    border-left: 4px solid transparent;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .menu a:hover { background: rgba(255,255,255,.05); }
+  .menu a[aria-current="page"] { border-left-color: var(--mustard); color: var(--mustard); background: rgba(227,169,43,.08); }
+  .side .btn { margin-top: auto; text-align: center; }
 
   /* Faixa de piso quadriculado */
   .floor {
@@ -50,7 +84,7 @@
     opacity: .85;
   }
 
-  /* Hero */
+  /* Início */
   .hero { padding: clamp(3rem, 8vw, 6rem) 0; }
   .hero .wrap {
     display: grid;
@@ -107,7 +141,8 @@
   .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   /* Seções */
-  section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--line); }
+  .block { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--line); }
+  .page { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
   h2 {
     font-family: "Bowlby One", Impact, sans-serif;
     font-weight: 400;
@@ -115,7 +150,7 @@
     margin: 0 0 1.25rem;
     line-height: 1.15;
   }
-  .about p { max-width: 62ch; margin: 0 0 1rem; }
+  .prose p { max-width: 62ch; margin: 0 0 1rem; }
   .credit { color: var(--muted); font-size: .95rem; }
 
   .video {
@@ -128,19 +163,54 @@
     text-align: center;
     padding: 1rem;
   }
-  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .video iframe, .video video { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .gallery a {
+    display: block;
+    aspect-ratio: 16 / 9;
+    border: 4px solid var(--panel);
+    outline: 2px solid var(--line);
+    background: #000;
+    overflow: hidden;
+  }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+  .gallery a:hover img { transform: scale(1.05); }
+
+  .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+  .char { margin: 0; border: 2px solid var(--line); background: var(--panel); }
+  .char img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block; background: #000; }
+  .char figcaption { padding: .9rem 1rem 1.1rem; }
+  .char strong { color: var(--mustard); font-size: 1.1rem; }
+  .char p { margin: .35rem 0 0; font-size: .95rem; color: var(--muted); }
 
   .community-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
   .community-grid h3 { margin: 0 0 .5rem; font-size: 1.2rem; color: var(--mustard); }
   .community-grid p { margin: 0 0 1.1rem; max-width: 40ch; }
-  [hidden] { display: none !important; }
 
   footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .92rem; }
   footer p { max-width: 70ch; margin: 0 0 .6rem; }
 
+  @media (max-width: 1100px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
   @media (max-width: 820px) {
-    .hero .wrap, .community-grid { grid-template-columns: 1fr; }
-    .hero .wrap { gap: 2.5rem; }
+    .layout { grid-template-columns: 1fr; }
+    .side {
+      height: auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 0;
+      padding: .4rem .75rem;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      z-index: 5;
+    }
+    .brand, .side .btn { display: none; }
+    .menu { flex-direction: row; overflow-x: auto; width: 100%; }
+    .menu a { border-left: 0; border-bottom: 4px solid transparent; white-space: nowrap; }
+    .menu a[aria-current="page"] { border-bottom-color: var(--mustard); }
+    .community-grid { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -149,65 +219,118 @@
 </style>
 </head>
 <body>
+<div class="layout">
 
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <h1 class="sign">
-        <span class="off">Abandoned</span>
-        <span class="on">Sen-Burguer</span>
-      </h1>
-      <p class="tagline">Um fangame estilo FNAF que se passa no universo de Sendokai.</p>
-      <div class="actions">
-        <a class="btn btn-play" href="https://www.roblox.com/pt/games/137063154755276/FNAS" target="_blank" rel="noopener">Jogar no Roblox</a>
-        <a class="btn btn-ghost" data-link="discord" href="#" target="_blank" rel="noopener" hidden>Entrar no Discord</a>
-        <a class="btn btn-ghost" data-link="youtube" href="#" target="_blank" rel="noopener" hidden>Ver no YouTube</a>
-      </div>
-    </div>
-    <figure class="shot">
-      <!-- Troque pelo seu print: salve a imagem na pasta do site e use src="print1.jpg" -->
-      <img src="https://tr.rbxcdn.com/180DAY-7c7d6d44a3a2700bb3336246ec4f9cc8/500/280/Image/Jpeg/noFilter" alt="Imagem de Abandoned Sen-Burguer (FNAS)" width="500" height="280">
-    </figure>
-  </div>
-</header>
-<div class="floor" aria-hidden="true"></div>
+<aside class="side">
+  <a class="brand" href="#inicio">Sen-Burguer</a>
+  <nav aria-label="Menu principal">
+    <ul class="menu">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#modos">Modos</a></li>
+      <li><a href="#tutorial">Tutorial</a></li>
+      <li><a href="#personagens">Personagens</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-play" href="https://www.roblox.com/pt/games/137063154755276/FNAS" target="_blank" rel="noopener">Jogar no Roblox</a>
+</aside>
 
+<div class="content">
 <main>
-  <section class="about" id="sobre">
-    <div class="wrap">
-      <h2>Sobre o jogo</h2>
-      <!-- Edite os textos abaixo com a história e as regras do seu jogo -->
-      <p>Abandoned Sen-Burguer, é um fangame de terror inspirado em Five Nights at Freddy’s, ambientado no universo de Sendokai.</p>
-      <p>Entre na lanchonete abandonada e descubra o que ainda se move lá dentro.</p>
-      <p class="credit">Criado por <a href="https://www.roblox.com/pt/users/4797610087/profile/" target="_blank" rel="noopener">GalaxyFan</a> no Roblox.</p>
-    </div>
-  </section>
 
-  <section id="trailer">
-    <div class="wrap">
-      <h2>Trailer</h2>
-      <div class="video" id="video">Trailer em breve.</div>
-    </div>
-  </section>
-
-  <section id="comunidade">
-    <div class="wrap">
-      <h2>Comunidade</h2>
-      <div class="community-grid">
-        <div data-link-block="discord" hidden>
-          <h3>Discord</h3>
-          <p>Reporte bugs, mande sugestões, poste fanarts e fique por dentro das atualizações.</p>
-          <a class="btn btn-ghost" data-link="discord" href="#" target="_blank" rel="noopener">Entrar no servidor</a>
+  <!-- ===== INÍCIO ===== -->
+  <div class="view" id="inicio">
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <h1 class="sign">
+            <span class="off">Abandoned</span>
+            <span class="on">Sen-Burguer</span>
+          </h1>
+          <p class="tagline">Um fangame estilo FNAF que se passa no universo de Sendokai.</p>
+          <div class="actions">
+            <a class="btn btn-play" href="https://www.roblox.com/pt/games/137063154755276/FNAS" target="_blank" rel="noopener">Jogar no Roblox</a>
+            <a class="btn btn-ghost" data-link="discord" href="#" target="_blank" rel="noopener" hidden>Entrar no Discord</a>
+            <a class="btn btn-ghost" data-link="youtube" href="#" target="_blank" rel="noopener" hidden>Ver no YouTube</a>
+          </div>
         </div>
-        <div data-link-block="youtube" hidden>
-          <h3>YouTube</h3>
-          <p>Trailers, teasers e novidades do desenvolvimento.</p>
-          <a class="btn btn-ghost" data-link="youtube" href="#" target="_blank" rel="noopener">Inscrever-se no canal</a>
-        </div>
+        <figure class="shot">
+          <!-- Troque pelo seu print: salve a imagem na pasta do site e use src="img/print1.jpg" -->
+          <img src="https://tr.rbxcdn.com/180DAY-7c7d6d44a3a2700bb3336246ec4f9cc8/500/280/Image/Jpeg/noFilter" alt="Imagem de Abandoned Sen-Burguer (FNAS)" width="500" height="280">
+        </figure>
       </div>
-      <p id="no-links" class="credit" hidden>Em breve, links da comunidade.</p>
+    </header>
+    <div class="floor" aria-hidden="true"></div>
+
+    <section class="block prose">
+      <div class="wrap">
+        <h2>Sobre o jogo</h2>
+        <!-- Edite os textos abaixo com a história e as regras do seu jogo -->
+        <p>Abandoned Sen-Burguer, é um fangame de terror inspirado em Five Nights at Freddy’s, ambientado no universo de Sendokai.</p>
+        <p>Entre na lanchonete abandonada e descubra o que ainda se move lá dentro.</p>
+        <p class="credit">Criado por <a href="https://www.roblox.com/pt/users/4797610087/profile/" target="_blank" rel="noopener">GalaxyFan</a> no Roblox.</p>
+      </div>
+    </section>
+
+    <section class="block" id="imagens" hidden>
+      <div class="wrap">
+        <h2>Imagens</h2>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>Trailer</h2>
+        <div class="video" id="trailerBox">Trailer em breve.</div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>Comunidade</h2>
+        <div class="community-grid">
+          <div data-link-block="discord" hidden>
+            <h3>Discord</h3>
+            <p>Reporte bugs, mande sugestões, poste fanarts e fique por dentro das atualizações.</p>
+            <a class="btn btn-ghost" data-link="discord" href="#" target="_blank" rel="noopener">Entrar no servidor</a>
+          </div>
+          <div data-link-block="youtube" hidden>
+            <h3>YouTube</h3>
+            <p>Trailers, teasers e novidades do desenvolvimento.</p>
+            <a class="btn btn-ghost" data-link="youtube" href="#" target="_blank" rel="noopener">Inscrever-se no canal</a>
+          </div>
+        </div>
+        <p id="no-links" class="credit" hidden>Em breve, links da comunidade.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== MODOS ===== -->
+  <div class="view page prose" id="modos" hidden>
+    <div class="wrap">
+      <h2>Modos</h2>
+      <!-- COLE AQUI o texto dos modos de jogo, dentro de <p>...</p> -->
+      <p>Em breve.</p>
     </div>
-  </section>
+  </div>
+
+  <!-- ===== TUTORIAL ===== -->
+  <div class="view page" id="tutorial" hidden>
+    <div class="wrap">
+      <h2>Tutorial</h2>
+      <div class="video" id="tutorialBox">Vídeo em breve.</div>
+    </div>
+  </div>
+
+  <!-- ===== PERSONAGENS ===== -->
+  <div class="view page" id="personagens" hidden>
+    <div class="wrap">
+      <h2>Personagens</h2>
+      <p id="char-empty" class="credit">Em breve.</p>
+      <div class="chars" id="char-list"></div>
+    </div>
+  </div>
+
 </main>
 
 <footer>
@@ -216,44 +339,116 @@
     <p>© <span id="year"></span> GalaxyFan</p>
   </div>
 </footer>
+</div>
+</div>
 
 <script>
   /* ====== CONFIGURE AQUI ====== */
   const CONFIG = {
-    discord: "",   // ex.: "https://discord.gg/seuconvite"
-    youtube: "",   // ex.: "https://www.youtube.com/@seucanal"
-    trailerId: ""  // só o código do vídeo, ex.: "dQw4w9WgXcQ"
+    discord: "",        // ex.: "https://discord.gg/seuconvite"
+    youtube: "",        // ex.: "https://www.youtube.com/@seucanal"
+
+    trailerId: "",      // vídeo do YouTube (só o código), ex.: "dQw4w9WgXcQ"
+    trailerFile: "",    // OU arquivo enviado ao repositório, ex.: "video/trailer.mp4"
+
+    tutorialId: "",     // vídeo do tutorial no YouTube (só o código)
+    tutorialFile: "",   // OU arquivo enviado ao repositório, ex.: "video/tutorial.mp4"
+
+    images: [],         // ex.: ["img/print1.jpg", "img/print2.jpg"]
+
+    characters: []      // ex.: [{ name: "Nome", desc: "Descrição curta", img: "img/personagem1.png" }]
   };
   /* ============================ */
 
+  /* Menu lateral: mostra uma aba por vez */
+  const VIEWS = ["inicio", "modos", "tutorial", "personagens"];
+  function showView() {
+    let id = location.hash.slice(1);
+    if (VIEWS.indexOf(id) === -1) id = "inicio";
+    VIEWS.forEach(function (v) { document.getElementById(v).hidden = (v !== id); });
+    document.querySelectorAll(".menu a").forEach(function (a) {
+      if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", showView);
+  showView();
+
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  /* Links de Discord e YouTube */
   ["discord", "youtube"].forEach(function (name) {
     const url = CONFIG[name];
     if (!url) return;
-    document.querySelectorAll('[data-link="' + name + '"]').forEach(function (a) {
-      a.href = url;
-      a.hidden = false;
-    });
-    document.querySelectorAll('[data-link-block="' + name + '"]').forEach(function (b) {
-      b.hidden = false;
-    });
+    document.querySelectorAll('[data-link="' + name + '"]').forEach(function (a) { a.href = url; a.hidden = false; });
+    document.querySelectorAll('[data-link-block="' + name + '"]').forEach(function (b) { b.hidden = false; });
   });
+  if (!CONFIG.discord && !CONFIG.youtube) document.getElementById("no-links").hidden = false;
 
-  if (!CONFIG.discord && !CONFIG.youtube) {
-    document.getElementById("no-links").hidden = false;
+  /* Vídeos (YouTube ou arquivo) */
+  function mountVideo(boxId, ytId, file, title) {
+    const box = document.getElementById(boxId);
+    if (ytId) {
+      box.textContent = "";
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(ytId);
+      f.title = title;
+      f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      f.loading = "lazy";
+      box.appendChild(f);
+    } else if (file) {
+      box.textContent = "";
+      const v = document.createElement("video");
+      v.src = file;
+      v.controls = true;
+      v.preload = "metadata";
+      v.playsInline = true;
+      box.appendChild(v);
+    }
+  }
+  mountVideo("trailerBox", CONFIG.trailerId, CONFIG.trailerFile, "Trailer de Abandoned Sen-Burguer");
+  mountVideo("tutorialBox", CONFIG.tutorialId, CONFIG.tutorialFile, "Tutorial de Abandoned Sen-Burguer");
+
+  /* Imagens */
+  if (CONFIG.images.length) {
+    document.getElementById("imagens").hidden = false;
+    const gallery = document.getElementById("gallery");
+    CONFIG.images.forEach(function (src, i) {
+      const a = document.createElement("a");
+      a.href = src; a.target = "_blank"; a.rel = "noopener";
+      const img = document.createElement("img");
+      img.src = src; img.alt = "Imagem " + (i + 1) + " de Abandoned Sen-Burguer"; img.loading = "lazy";
+      a.appendChild(img);
+      gallery.appendChild(a);
+    });
   }
 
-  if (CONFIG.trailerId) {
-    const box = document.getElementById("video");
-    box.textContent = "";
-    const f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(CONFIG.trailerId);
-    f.title = "Trailer de Abandoned Sen-Burguer";
-    f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture";
-    f.allowFullscreen = true;
-    f.loading = "lazy";
-    box.appendChild(f);
+  /* Personagens */
+  if (CONFIG.characters.length) {
+    document.getElementById("char-empty").hidden = true;
+    const list = document.getElementById("char-list");
+    CONFIG.characters.forEach(function (c) {
+      const fig = document.createElement("figure");
+      fig.className = "char";
+      if (c.img) {
+        const img = document.createElement("img");
+        img.src = c.img; img.alt = c.name; img.loading = "lazy";
+        fig.appendChild(img);
+      }
+      const cap = document.createElement("figcaption");
+      const n = document.createElement("strong");
+      n.textContent = c.name;
+      cap.appendChild(n);
+      if (c.desc) {
+        const p = document.createElement("p");
+        p.textContent = c.desc;
+        cap.appendChild(p);
+      }
+      fig.appendChild(cap);
+      list.appendChild(fig);
+    });
   }
 </script>
 </body>
