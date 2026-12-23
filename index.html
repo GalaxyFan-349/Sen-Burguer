@@ -196,12 +196,24 @@
   .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
   .gallery a:hover img { transform: scale(1.05); }
 
-  .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
-  .char { margin: 0; border: 2px solid var(--line); background: var(--panel); }
+  .modes { display: grid; gap: 2.5rem; max-width: 70ch; }
+  .mode h3 { font-family: "Bowlby One", Impact, sans-serif; font-weight: 400; font-size: 1.4rem; color: var(--mustard); margin: 0 0 .75rem; }
+  .mode p { margin: 0 0 .75rem; }
+  .mode ul { margin: 0; padding-left: 1.25rem; }
+  .mode li { margin-bottom: .45rem; }
+  .note { display: inline-block; padding: .15rem .6rem; border: 1px solid var(--mustard); border-radius: 3px; color: var(--mustard); font-size: .85rem; font-weight: 600; }
+
+  .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+  .char { border: 2px solid var(--line); background: var(--panel); padding: 1.25rem; display: flex; flex-direction: column; gap: .85rem; }
   .char img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block; background: #000; }
-  .char figcaption { padding: .9rem 1rem 1.1rem; }
-  .char strong { color: var(--mustard); font-size: 1.1rem; }
-  .char p { margin: .35rem 0 0; font-size: .95rem; color: var(--muted); }
+  .char-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .char h3 { margin: 0; font-family: "Bowlby One", Impact, sans-serif; font-weight: 400; font-size: 1.3rem; color: var(--mustard); }
+  .char .night { font-size: .8rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: .1rem .55rem; white-space: nowrap; }
+  .char .desc { margin: 0; }
+  .char .soon { margin: 0; color: var(--muted); }
+  .char dl { margin: 0; display: grid; gap: .6rem; }
+  .char dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .char dd { margin: 0; }
 
   .community-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
   .community-grid h3 { margin: 0 0 .5rem; font-size: 1.2rem; color: var(--mustard); }
@@ -319,26 +331,42 @@
   <div class="view page prose" id="modos" hidden>
     <div class="wrap">
       <h2>Modos</h2>
-      <!-- COLE AQUI o texto dos modos de jogo, dentro de <p>...</p> -->
-      <p>
-        <b>Normal: </b>O modo normal consiste em 6 noites, cada uma com duração de 6 minutos.
-        O turno de cada noite dura das 23h até as 6h, mas das 20h até as 23h você pode explorar o mapa a vontade.
-        A energia é restaurada ao final de cada noite, a menos que o gerador tenha sido quebrado. Nesse caso, você precisa consertá-lo.
-        Manter as portas fechadas, ativar as luzes ultra-violeta e ligar a ventilação consome mais energia.
-        A cada noite, o consumo de energia aumenta.
-        Nesse modo se você morrer, é possível reiniciar a partir da noite em que você 
-        
-        <b>Sobrevivência:</b>O modo sobrevivência consiste em 6 noites, cada uma com duração de 6 minutos.
-        O turno de cada noite dura das 23h até as 6h, mas das 20h até as 23h você pode explorar o mapa a vontade.
-        A energia é restaurada ao final de cada noite, a menos que o gerador tenha sido quebrado. Nesse caso, você precisa consertá-lo.
-        Manter as portas fechadas, ativar as luzes ultra-violeta e ligar a ventilação consome mais energia.
-        A cada noite, o consumo de energia aumenta.
-        Nesse modo se você morrer, a partida vai reiniciar a partir da noite 1
-        
-        <b>Exploração </b> Explore o mapa livremente, descubra easter eggs e outras mecânicas especiais nesse modo.
-        
-        <b>Custom Night:</b> A Custom Night permite que você personalize as configurações que preferir. <b>[MODO EM DESENVOLVIMENTO]</b>
-      </p>
+      <div class="modes">
+        <article class="mode">
+          <h3>Normal</h3>
+          <p>O modo normal consiste em 6 noites, cada uma com duração de 6 minutos.</p>
+          <ul>
+            <li>O turno de cada noite dura das 23h até as 6h, mas das 20h até as 23h você pode explorar o mapa à vontade.</li>
+            <li>A energia é restaurada ao final de cada noite, a menos que o gerador tenha sido quebrado. Nesse caso, você precisa consertá-lo.</li>
+            <li>Manter as portas fechadas, ativar as luzes ultravioleta e ligar a ventilação consome mais energia.</li>
+            <li>A cada noite, o consumo de energia aumenta.</li>
+            <li>Se você morrer, é possível reiniciar a partir da noite em que morreu.</li>
+          </ul>
+        </article>
+
+        <article class="mode">
+          <h3>Sobrevivência</h3>
+          <p>O modo sobrevivência consiste em 6 noites, cada uma com duração de 6 minutos.</p>
+          <ul>
+            <li>O turno de cada noite dura das 23h até as 6h, mas das 20h até as 23h você pode explorar o mapa à vontade.</li>
+            <li>A energia é restaurada ao final de cada noite, a menos que o gerador tenha sido quebrado. Nesse caso, você precisa consertá-lo.</li>
+            <li>Manter as portas fechadas, ativar as luzes ultravioleta e ligar a ventilação consome mais energia.</li>
+            <li>A cada noite, o consumo de energia aumenta.</li>
+            <li>Se você morrer, a partida reinicia a partir da noite 1.</li>
+          </ul>
+        </article>
+
+        <article class="mode">
+          <h3>Exploração</h3>
+          <p>Explore o mapa livremente, descubra easter eggs e outras mecânicas especiais nesse modo.</p>
+        </article>
+
+        <article class="mode">
+          <h3>Custom Night</h3>
+          <p>A Custom Night permite que você personalize as configurações que preferir.</p>
+          <span class="note">Modo em desenvolvimento</span>
+        </article>
+      </div>
     </div>
   </div>
 
@@ -384,7 +412,21 @@
 
     images: [],         // ex.: ["img/print1.jpg", "img/print2.jpg"]
 
-    characters: []      // ex.: [{ name: "Nome", desc: "Descrição curta", img: "img/personagem1.png" }]
+    // Para adicionar uma imagem a um personagem, inclua: img: "img/nome.png"
+    characters: [
+      {"name": "Zet", "night": 1, "interval": "Entre 14 e 24 segundos", "chance": "25% a 42,5%", "desc": "Uma figura silenciosa que observa os movimentos do jogador antes de agir. Adora gatos, por isso às vezes fica parado observando-os.", "attack": "Ataca pela direita se a porta estiver aberta.", "defense": "Fechar a porta antes que ele entre.", "moves": "5"},
+      {"name": "Cleo", "night": 1, "interval": "Entre 15 e 36 segundos", "chance": "20% a 39%", "desc": "Um animatrônico extremamente perigoso, cuja movimentação é aleatória, mas perceptível pelo mínimo chiado.", "attack": "Pode se teleportar aleatoriamente pelo mapa.", "defense": "Fechar as portas ou ativar as luzes do corredor.", "moves": "4"},
+      {"name": "Vovó Hortência", "night": 1, "interval": "Desconhecido", "chance": "Desconhecido", "desc": "Uma presença estranha que não parece obedecer às mesmas regras dos outros animatrônicos. Aparentemente tranquila, desde que não seja irritada.", "attack": "Explode quando uma determinada quantidade de sanduíches é queimada.", "defense": "Evitar que muitos sanduíches sejam queimados.", "moves": "5"},
+      {"name": "Keith", "night": 2, "interval": "Entre 20 e 33 segundos", "chance": "40% a 80%", "desc": "Um animatrônico aparentemente tranquilo, mas que pode atrapalhar bastante o jogador.", "attack": "Ataca o gerador quando sua satisfação chega a 0.", "defense": "Fechar a porta do gerador pode atrasá-lo.", "moves": "0"},
+      {"name": "Fyzen", "night": 3, "interval": "Entre 18 e 35 segundos", "chance": "25% a 45%", "desc": "Uma criatura rápida que utiliza as tubulações de ventilação para se aproximar do escritório, mas que também pode atacar pela direita.", "attack": "Pode escolher a rota da direita e atacar caso a porta esteja aberta ou atacar pela ventilação.", "defense": "Ligar a ventilação ou fechar a porta direita.", "moves": "5"},
+      {"name": "Leon", "night": 4, "interval": "Entre 18 e 35 segundos", "chance": "25% a 45%", "desc": "Um animatrônico agressivo que raramente permanece parado por muito tempo.", "attack": "Pode escolher a rota da direita e atacar caso a porta esteja aberta ou atacar pela ventilação. Se for provocado, pode ir atrás do gerador.", "defense": "Ligar a ventilação ou fechar a porta direita.", "moves": "5"},
+      {"name": "Guyboy", "night": 4, "interval": "17 segundos", "chance": "19% a 27%", "desc": "Um animatrônico narcisista. Ele não se importa com o jogador, apenas com a atenção feminina.", "attack": "Não ataca diretamente o jogador.", "defense": "O jogador precisa golpeá-lo com um tapa para fazê-lo voltar ao seu devido lugar.", "moves": "5"},
+      {"name": "Panto", "night": 5, "interval": "Entre 12 e 30 segundos", "chance": "37,5%", "desc": "Uma pequena criatura que observa o jogador em regiões iluminadas.", "attack": "Pode atacar pelo corredor ou pela tubulação, caso a luz da sala de monitoramento esteja ligada. Fechar a porta pode atrasar seu ataque, mas não o fará recuar.", "defense": "Apagar a luz faz com que ele recue.", "moves": "5"},
+      {"name": "Tenko", "night": 5, "interval": "Entre 35 e 55 segundos", "chance": "75%", "desc": "Uma criatura que se adaptou completamente à escuridão e odeia luzes fortes.", "attack": "Pode atacar pelo corredor ou pela tubulação, caso a luz da sala de monitoramento esteja desligada. Fechar a porta pode atrasar seu ataque, mas não o fará recuar.", "defense": "Ligar a luz faz com que ele recue.", "moves": "3"},
+      {"name": "Doki", "night": 5, "interval": "Entre 30 e 50 segundos", "chance": "25% a 30%", "desc": "Um animatrônico astuto cuja principal função é atrapalhar a visão das câmeras.", "attack": "Não possui um ataque direto. Sua função é impedir o jogador de enxergar corretamente.", "defense": "Acertá-lo quando ele aparecer.", "moves": "0"},
+      {"name": "Lilith", "night": 6, "interval": "Desconhecido", "chance": "", "desc": "Uma entidade extremamente perigosa que surge apenas na noite final.", "attack": "", "defense": "", "moves": "0"},
+      {"name": "Sid", "night": 6, "interval": "", "chance": "", "desc": "", "attack": "", "defense": "", "moves": ""}
+    ]
   };
   /* ============================ */
 
@@ -475,24 +517,56 @@
     document.getElementById("char-empty").hidden = true;
     const list = document.getElementById("char-list");
     CONFIG.characters.forEach(function (c) {
-      const fig = document.createElement("figure");
-      fig.className = "char";
+      const card = document.createElement("article");
+      card.className = "char";
+
       if (c.img) {
         const img = document.createElement("img");
         img.src = c.img; img.alt = c.name; img.loading = "lazy";
-        fig.appendChild(img);
+        card.appendChild(img);
       }
-      const cap = document.createElement("figcaption");
-      const n = document.createElement("strong");
-      n.textContent = c.name;
-      cap.appendChild(n);
-      if (c.desc) {
-        const p = document.createElement("p");
-        p.textContent = c.desc;
-        cap.appendChild(p);
+
+      const head = document.createElement("div");
+      head.className = "char-head";
+      const h = document.createElement("h3");
+      h.textContent = c.name;
+      head.appendChild(h);
+      if (c.night) {
+        const tag = document.createElement("span");
+        tag.className = "night";
+        tag.textContent = "Noite " + c.night;
+        head.appendChild(tag);
       }
-      fig.appendChild(cap);
-      list.appendChild(fig);
+      card.appendChild(head);
+
+      const d = document.createElement("p");
+      d.className = c.desc ? "desc" : "soon";
+      d.textContent = c.desc || "Informações em breve.";
+      card.appendChild(d);
+
+      const rows = [
+        ["Intervalo de movimento", c.interval],
+        ["Chance de movimento", c.chance],
+        ["Formas de ataque", c.attack],
+        ["Formas de defesa", c.defense],
+        ["Mínimo de movimentos antes de atacar", c.moves]
+      ].filter(function (r) { return r[1]; });
+
+      if (rows.length) {
+        const dl = document.createElement("dl");
+        rows.forEach(function (r) {
+          const wrap = document.createElement("div");
+          const dt = document.createElement("dt");
+          dt.textContent = r[0];
+          const dd = document.createElement("dd");
+          dd.textContent = r[1];
+          wrap.appendChild(dt);
+          wrap.appendChild(dd);
+          dl.appendChild(wrap);
+        });
+        card.appendChild(dl);
+      }
+      list.appendChild(card);
     });
   }
 </script>
