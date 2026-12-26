@@ -215,6 +215,50 @@
   .char dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .char dd { margin: 0; }
 
+  button.btn { font: inherit; font-weight: 600; cursor: pointer; }
+  .gate { max-width: 420px; padding: 1.5rem; border: 2px solid var(--line); background: var(--panel); }
+  .gate label { display: block; font-weight: 600; margin-bottom: .6rem; }
+  .gate-row { display: flex; gap: .6rem; }
+  .pw {
+    flex: 1;
+    min-width: 0;
+    padding: .75rem .9rem;
+    font: 600 1.15rem/1 ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: 4px;
+  }
+  .pw:focus { outline: none; border-color: var(--mustard); }
+  .gate-error, .arch-err { color: #ff8a7a; margin: .6rem 0 0; }
+  .gate-hint { color: var(--muted); margin: 1rem 0 0; font-size: .95rem; }
+
+  .arch-now { margin: 1.25rem 0 .75rem; font-size: 1.3rem; color: var(--mustard); }
+  .arch-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .75rem; max-width: 760px; }
+  .arch-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: .35rem 1rem;
+    align-items: center;
+    padding: 1rem 1.1rem;
+    border: 2px solid var(--line);
+    background: var(--panel);
+  }
+  .arch-item.current { border-color: var(--mustard); }
+  .arch-num { grid-column: 1; font-family: "Bowlby One", Impact, sans-serif; font-size: 1.2rem; color: var(--mustard); }
+  .arch-item.locked .arch-num { color: var(--muted); }
+  .arch-title { grid-column: 2; font-weight: 600; }
+  .arch-act { grid-column: 3; }
+  .arch-state { grid-column: 2 / -1; margin: 0; font-size: .92rem; color: var(--muted); }
+  .arch-item.watched .arch-state { color: #9fb37a; }
+  .arch-form { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+  .arch-form .pw { font-size: .95rem; padding: .5rem .7rem; letter-spacing: .15em; max-width: 14rem; }
+  .arch-err { grid-column: 2 / -1; margin: 0; font-size: .9rem; }
+  .link-btn { margin-top: 1.5rem; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }
+  .link-btn:hover { color: var(--text); }
+
   .community-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
   .community-grid h3 { margin: 0 0 .5rem; font-size: 1.2rem; color: var(--mustard); }
   .community-grid p { margin: 0 0 1.1rem; max-width: 40ch; }
@@ -252,6 +296,7 @@
       <li><a href="#modos">Modos</a></li>
       <li><a href="#tutorial">Tutorial</a></li>
       <li><a href="#personagens">Personagens</a></li>
+      <li><a href="#arquivos">Arquivos</a></li>
     </ul>
   </nav>
 </aside>
@@ -363,7 +408,8 @@
 
         <article class="mode">
           <h3>Custom Night</h3>
-          <p>A Custom Night permite que você personalize as configurações que preferir. <b> MODO EM DESENVOLVIMENTO </b> </p>
+          <p>A Custom Night permite que você personalize as configurações que preferir.</p>
+          <span class="note">Modo em desenvolvimento</span>
         </article>
       </div>
     </div>
@@ -383,6 +429,34 @@
       <h2>Personagens</h2>
       <p id="char-empty" class="credit">Em breve.</p>
       <div class="chars" id="char-list"></div>
+    </div>
+  </div>
+
+  <!-- ===== ARQUIVOS ===== -->
+  <div class="view page" id="arquivos" hidden>
+    <div class="wrap">
+      <h2>Arquivos</h2>
+
+      <form class="gate" id="gate" autocomplete="off">
+        <label for="gateInput">Senha de acesso</label>
+        <div class="gate-row">
+          <input class="pw" id="gateInput" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="32">
+          <button class="btn btn-play" type="submit">Entrar</button>
+        </div>
+        <p class="gate-error" id="gateError" role="alert" hidden>Senha incorreta.</p>
+        <p class="gate-hint" id="gateHint"></p>
+      </form>
+
+      <div id="vault" hidden>
+        <p class="credit" id="vaultCount"></p>
+        <div id="archivePlayerWrap" hidden>
+          <h3 class="arch-now" id="playerTitle"></h3>
+          <div class="video" id="archivePlayer"></div>
+          <p class="credit" id="archiveMsg" role="status"></p>
+        </div>
+        <ol class="arch-list" id="archList"></ol>
+        <button class="link-btn" id="resetBtn" type="button">Reiniciar progresso (bloqueia tudo novamente)</button>
+      </div>
     </div>
   </div>
 
@@ -410,6 +484,19 @@
     tutorialFile: "",   // OU arquivo enviado ao repositório, ex.: "video/tutorial.mp4"
 
     images: [],         // ex.: ["img/print1.jpg", "img/print2.jpg"]
+
+    /* ---- ARQUIVOS ---- */
+    archivePasswordHash: "244765544d4d499cf4180f9c3069c7e36331f64743269a9ffaced964dd90e1ae", // senha de acesso (guardada como código, não em texto)
+    archiveHint: "",    // dica mostrada embaixo do campo de senha
+    archives: [
+      // id: código do vídeo no YouTube  |  file: arquivo .mp4 do repositório
+      // unlock: "watch" (assistir o anterior) | "password" (só com senha) | "either" (um OU outro) | "both" (os dois)
+      // hash: código da senha do vídeo (gere com gerarHash("SENHA") no console do navegador)
+      { title: "Arquivo 01", id: "", file: "" },
+      { title: "Arquivo 02", id: "", file: "", unlock: "watch" },
+      { title: "Arquivo 03", id: "", file: "", unlock: "either", hash: "" },
+      { title: "Arquivo 04", id: "", file: "", unlock: "password", hash: "" }
+    ],
 
     // Para adicionar uma imagem a um personagem, inclua: img: "img/nome.png"
     characters: [
@@ -447,7 +534,7 @@
   });
 
   /* Menu lateral: mostra uma aba por vez */
-  const VIEWS = ["inicio", "modos", "tutorial", "personagens"];
+  const VIEWS = ["inicio", "modos", "tutorial", "personagens", "arquivos"];
   function showView() {
     let id = location.hash.slice(1);
     if (VIEWS.indexOf(id) === -1) id = "inicio";
@@ -456,6 +543,7 @@
       if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+    if (window.archiveOnLeave) window.archiveOnLeave(id);
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", showView);
@@ -568,6 +656,207 @@
       list.appendChild(card);
     });
   }
+
+  /* ===== ARQUIVOS: senha + vídeos desbloqueáveis ===== */
+  (function () {
+    const V = CONFIG.archives;
+    const $ = function (id) { return document.getElementById(id); };
+    const gate = $("gate"), gateInput = $("gateInput"), gateError = $("gateError");
+    const vault = $("vault"), list = $("archList"), wrap = $("archivePlayerWrap");
+    const box = $("archivePlayer"), titleEl = $("playerTitle"), msg = $("archiveMsg"), countEl = $("vaultCount");
+    $("gateHint").textContent = "Dica: " + (CONFIG.archiveHint || "A espera de milhões de anos.");
+
+    function el(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+    function clean(input) { input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    }
+    window.gerarHash = async function (t) {
+      const h = await sha256(String(t).toUpperCase().replace(/[^A-Z0-9]/g, ""));
+      console.log(h);
+      return h;
+    };
+
+    /* Progresso salvo no navegador */
+    const store = {
+      get: function (k, d) { try { const v = localStorage.getItem("fnas." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem("fnas." + k, JSON.stringify(v)); } catch (e) {} }
+    };
+    const arr = function (x) { return Array.isArray(x) ? x : []; };
+    const state = { ok: store.get("ok", false) === true, watched: arr(store.get("watched", [])), pw: arr(store.get("pw", [])) };
+
+    /* Regras de desbloqueio */
+    function modeOf(i) {
+      if (i === 0) return "open";
+      let m = V[i].unlock || "watch";
+      if (m !== "watch" && !V[i].hash) m = "watch";
+      return m;
+    }
+    const didWatch = function (i) { return state.watched.indexOf(i - 1) !== -1; };
+    const didPw = function (i) { return state.pw.indexOf(i) !== -1; };
+    function unlocked(i) {
+      const m = modeOf(i), w = didWatch(i), p = didPw(i);
+      if (m === "open") return true;
+      if (m === "password") return p;
+      if (m === "either") return w || p;
+      if (m === "both") return w && p;
+      return w;
+    }
+    function lockText(i) {
+      const m = modeOf(i);
+      if (m === "password") return "Bloqueado. Digite a senha deste arquivo.";
+      if (m === "either") return "Bloqueado. Assista ao vídeo anterior até o fim ou digite a senha.";
+      if (m === "both") {
+        if (didPw(i)) return "Senha aceita. Falta assistir ao vídeo anterior até o fim.";
+        if (didWatch(i)) return "Vídeo anterior assistido. Falta digitar a senha.";
+        return "Bloqueado. Assista ao vídeo anterior até o fim e digite a senha.";
+      }
+      return "Bloqueado. Assista ao vídeo anterior até o fim.";
+    }
+
+    /* Player (YouTube ou arquivo) */
+    let current = -1, player = null, token = 0, ytReady = null;
+    function loadYT() {
+      if (ytReady) return ytReady;
+      ytReady = new Promise(function (resolve) {
+        if (window.YT && YT.Player) return resolve();
+        window.onYouTubeIframeAPIReady = resolve;
+        const t = document.createElement("script");
+        t.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(t);
+      });
+      return ytReady;
+    }
+    function stopPlayer() {
+      token++;
+      try {
+        if (player && typeof player.destroy === "function") player.destroy();
+        else if (player && player.pause) player.pause();
+      } catch (e) {}
+      player = null;
+      box.textContent = "";
+    }
+    window.archiveOnLeave = function (id) {
+      if (id === "arquivos" || !player) return;
+      try { if (player.pauseVideo) player.pauseVideo(); else if (player.pause) player.pause(); } catch (e) {}
+    };
+    function watched(i) {
+      if (state.watched.indexOf(i) !== -1) return;
+      const before = i + 1 < V.length && unlocked(i + 1);
+      state.watched.push(i);
+      store.set("watched", state.watched);
+      const after = i + 1 < V.length && unlocked(i + 1);
+      msg.textContent = (!before && after) ? "Vídeo concluído. Um novo arquivo foi desbloqueado." : "Vídeo concluído.";
+      render();
+    }
+    function play(i) {
+      stopPlayer();
+      const t = token, v = V[i];
+      current = i;
+      wrap.hidden = false;
+      titleEl.textContent = v.title || ("Arquivo " + (i + 1));
+      msg.textContent = "";
+      if (v.id) {
+        box.textContent = "Carregando…";
+        loadYT().then(function () {
+          if (t !== token) return;
+          box.textContent = "";
+          const holder = document.createElement("div");
+          box.appendChild(holder);
+          player = new YT.Player(holder, {
+            videoId: v.id, width: "100%", height: "100%",
+            host: "https://www.youtube-nocookie.com",
+            playerVars: { rel: 0 },
+            events: { onStateChange: function (e) { if (e.data === 0) watched(i); } }
+          });
+        });
+      } else if (v.file) {
+        const vid = document.createElement("video");
+        vid.src = v.file; vid.controls = true; vid.preload = "metadata"; vid.playsInline = true;
+        vid.addEventListener("ended", function () { watched(i); });
+        box.appendChild(vid);
+        player = vid;
+      } else {
+        box.textContent = "Vídeo em breve.";
+      }
+      render();
+      wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /* Lista */
+    function render() {
+      list.textContent = "";
+      let open = 0;
+      V.forEach(function (v, i) {
+        const isOpen = unlocked(i);
+        if (isOpen) open++;
+        const li = el("li", "arch-item" + (isOpen ? "" : " locked") + (state.watched.indexOf(i) !== -1 ? " watched" : "") + (i === current ? " current" : ""));
+        li.appendChild(el("span", "arch-num", String(i + 1).padStart(2, "0")));
+        li.appendChild(el("span", "arch-title", v.title || ("Arquivo " + (i + 1))));
+        if (isOpen) {
+          const b = el("button", "btn btn-ghost arch-act", i === current ? "Reproduzindo" : "Assistir");
+          b.type = "button";
+          b.addEventListener("click", function () { play(i); });
+          li.appendChild(b);
+          li.appendChild(el("p", "arch-state", state.watched.indexOf(i) !== -1 ? "Assistido" : "Disponível"));
+        } else {
+          li.appendChild(el("p", "arch-state", lockText(i)));
+          if (modeOf(i) !== "watch" && !didPw(i)) {
+            const f = el("form", "arch-form");
+            const inp = el("input", "pw");
+            inp.type = "text"; inp.autocomplete = "off"; inp.spellcheck = false; inp.maxLength = 32;
+            inp.setAttribute("autocapitalize", "characters");
+            inp.setAttribute("aria-label", "Senha do arquivo " + (i + 1));
+            const sb = el("button", "btn btn-ghost", "Desbloquear");
+            sb.type = "submit";
+            const err = el("p", "arch-err", "Senha incorreta.");
+            err.hidden = true; err.setAttribute("role", "alert");
+            inp.addEventListener("input", function () { clean(inp); err.hidden = true; });
+            f.addEventListener("submit", async function (e) {
+              e.preventDefault();
+              if (await sha256(inp.value) === v.hash) {
+                state.pw.push(i);
+                store.set("pw", state.pw);
+                render();
+              } else { err.hidden = false; inp.select(); }
+            });
+            f.append(inp, sb);
+            li.append(f, err);
+          }
+        }
+        list.appendChild(li);
+      });
+      countEl.textContent = open + " de " + V.length + " arquivos desbloqueados.";
+    }
+
+    /* Tela de senha */
+    function showVault() { gate.hidden = true; vault.hidden = false; render(); }
+    gateInput.addEventListener("input", function () { clean(gateInput); gateError.hidden = true; });
+    gate.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      let ok = false;
+      try { ok = (await sha256(gateInput.value)) === CONFIG.archivePasswordHash; } catch (err) {}
+      if (ok) { state.ok = true; store.set("ok", true); showVault(); }
+      else { gateError.hidden = false; gateInput.select(); }
+    });
+    $("resetBtn").addEventListener("click", function () {
+      if (!confirm("Reiniciar o progresso e bloquear os arquivos novamente?")) return;
+      stopPlayer();
+      wrap.hidden = true; current = -1;
+      state.ok = false; state.watched = []; state.pw = [];
+      ["ok", "watched", "pw"].forEach(function (k) { try { localStorage.removeItem("fnas." + k); } catch (e) {} });
+      vault.hidden = true; gate.hidden = false; gateInput.value = "";
+    });
+
+    if (state.ok) showVault();
+  })();
 </script>
 </body>
 </html>
